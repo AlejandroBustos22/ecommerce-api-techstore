@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>TechStore - E-Commerce</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+</head>
+<body>
+  <header class="ts-header">
+    <div class="ts-container ts-header-inner">
+      <div class="ts-logo">
+        <span class="ts-logo-icon">⌁</span>
+        <span class="ts-logo-text">Tech<span>Store</span></span>
+      </div>
+      <nav class="ts-nav">
+        <a href="#productos">Productos</a>
+        <a href="#about">Sobre la API</a>
+      </nav>
+      <div class="ts-header-actions" id="header-actions">
+        <span id="user-info" class="ts-user-info hidden"></span>
+        <button class="btn-outline" id="btn-login-header">Login</button>
+        <button class="btn-primary" id="btn-register-header">Registrarse</button>
+        <button id="btn-mis-pedidos" class="ts-link-btn hidden">Mis pedidos</button>
+        <button id="btn-admin-orders" class="ts-link-btn hidden">Pedidos (admin)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="ts-hero">
+      <div class="ts-container ts-hero-content">
+        <div class="ts-hero-text">
+          <h1>La tecnología que tu parcial se merece.</h1>
+          <p>
+            TechStore es una API de e-commerce desarrollada con Node.js, Express y MongoDB.
+            Seguridad con JWT, roles, pedidos y control de stock en una arquitectura limpia y profesional.
+          </p>
+          <div class="ts-hero-buttons">
+            <button class="btn-primary" id="btn-ver-productos">Ver productos</button>
+            <button class="btn-ghost" id="btn-ver-docs">Ver documentación</button>
+          </div>
+          <div class="ts-hero-badges">
+            <span>Node.js</span>
+            <span>Express</span>
+            <span>MongoDB</span>
+            <span>JWT</span>
+          </div>
+        </div>
+        <div class="ts-hero-card">
+          <div class="ts-hero-card-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="ts-hero-card-body">
+            <p class="ts-console-line">> GET /api/health</p>
+            <p class="ts-console-line ok">✔ status: "OK"</p>
+            <p class="ts-console-line ok">✔ mensaje: "TechStore API funcionando correctamente"</p>
+            <p class="ts-console-line">> Seguridad: JWT + Roles</p>
+            <p class="ts-console-line">> Testing: Jest + Supertest</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos" class="ts-section">
+      <div class="ts-container">
+        <div class="ts-section-header">
+          <h2>Productos</h2>
+          <p>Estos productos se cargan directamente desde la API <code>/api/products</code>.</p>
+        </div>
+
+        <!-- Toolbar solo para ADMIN -->
+        <div id="admin-toolbar" class="ts-admin-toolbar hidden">
+          <p>
+            Estás logueado como <strong>admin</strong>. Desde acá podés crear, editar y eliminar productos
+            directamente sobre la API.
+          </p>
+          <button id="btn-new-product" class="btn-outline">Nuevo producto</button>
+        </div>
+
+        <div id="products-grid" class="ts-products-grid">
+          <!-- Se completa desde app.js -->
+        </div>
+
+        <div id="products-empty" class="ts-empty-state hidden">
+          <h3>Sin productos cargados</h3>
+          <p>
+            Creá productos desde este panel (si sos admin) o desde Thunder Client,
+            y recargá esta página para verlos listados aquí.
+          </p>
+        </div>
+      </div>
+    </section>
+    
+    <section id="orders" class="ts-section">
+        <div class="ts-section-header">
+            <h2>Pedidos</h2>
+            <p>Acá vas a ver tus pedidos como cliente o todos los pedidos si sos admin.</p>
+        </div>
+        
+        <div id="orders-empty" class="ts-empty-state">
+            <p>Por ahora no hay pedidos para mostrar.</p>
+        </div>
+        <div id="orders-list" class="ts-orders-list hidden">
+            <!-- acá se pintan los pedidos con JS -->
+        </div>
+    </section>
+
+
+    <section id="about" class="ts-section ts-section-alt">
+      <div class="ts-container ts-about-grid">
+        <div>
+          <h2>Sobre el proyecto TechStore</h2>
+          <p>
+            TechStore fue desarrollado como parte de un examen parcial de E-Commerce API.
+            El backend implementa autenticación con JWT, roles (admin/cliente), CRUD de productos
+            y sistema de pedidos con control de stock.
+          </p>
+          <p>
+            La arquitectura está pensada para ser clara y mantenible, separando controladores,
+            modelos, middlewares y rutas.
+          </p>
+        </div>
+        <div class="ts-about-list">
+          <h3>Características técnicas</h3>
+          <ul>
+            <li>API RESTful en Node.js + Express</li>
+            <li>MongoDB + Mongoose para persistencia de datos</li>
+            <li>Autenticación con JWT y encriptación de contraseñas (bcryptjs)</li>
+            <li>Roles: administrador y cliente</li>
+            <li>Sistema de pedidos con control de stock</li>
+            <li>Testing automatizado con Jest + Supertest</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ts-footer">
+    <div class="ts-container">
+      <p>© TechStore API – Desarrollado por Alejandro Bustos.</p>
+    </div>
+  </footer>
+
+  <!-- Modal de autenticación -->
+  <div id="auth-modal" class="ts-modal hidden">
+    <div class="ts-modal-backdrop"></div>
+    <div class="ts-modal-dialog">
+      <div class="ts-modal-header">
+        <h3 id="auth-modal-title">Login</h3>
+        <button class="ts-modal-close" id="btn-close-modal">✕</button>
+      </div>
+      <div class="ts-modal-body">
+        <!-- Login form -->
+        <form id="login-form" class="ts-form">
+          <div class="ts-form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" required />
+          </div>
+          <div class="ts-form-group">
+            <label for="login-password">Contraseña</label>
+            <input type="password" id="login-password" required />
+          </div>
+          <button type="submit" class="btn-primary ts-btn-full">Ingresar</button>
+        </form>
+
+        <!-- Register form -->
+        <form id="register-form" class="ts-form hidden">
+          <div class="ts-form-group">
+            <label for="register-nombre">Nombre</label>
+            <input type="text" id="register-nombre" required />
+          </div>
+          <div class="ts-form-group">
+            <label for="register-email">Email</label>
+            <input type="email" id="register-email" required />
+          </div>
+          <div class="ts-form-group">
+            <label for="register-password">Contraseña</label>
+            <input type="password" id="register-password" required />
+          </div>
+          <button type="submit" class="btn-primary ts-btn-full">Crear cuenta</button>
+        </form>
+
+        <p class="ts-switch-auth">
+          <span id="switch-to-register">¿No tenés cuenta? Registrate</span>
+          <span id="switch-to-login" class="hidden">¿Ya tenés cuenta? Ingresá</span>
+        </p>
+
+        <p class="ts-auth-message" id="auth-message"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de producto (CRUD admin) -->
+  <div id="product-modal" class="ts-modal hidden">
+    <div class="ts-modal-backdrop"></div>
+    <div class="ts-modal-dialog">
+      <div class="ts-modal-header">
+        <h3 id="product-modal-title">Nuevo producto</h3>
+        <button class="ts-modal-close" id="btn-close-product-modal">✕</button>
+      </div>
+      <div class="ts-modal-body">
+        <form id="product-form" class="ts-form">
+          <input type="hidden" id="product-id" />
+
+          <div class="ts-form-group">
+            <label for="product-nombre">Nombre</label>
+            <input type="text" id="product-nombre" required />
+          </div>
+
+          <div class="ts-form-group">
+            <label for="product-descripcion">Descripción</label>
+            <input type="text" id="product-descripcion" required />
+          </div>
+
+          <div class="ts-form-group">
+            <label for="product-precio">Precio (USD)</label>
+            <input type="number" step="0.01" id="product-precio" required />
+          </div>
+
+          <div class="ts-form-group">
+            <label for="product-stock">Stock</label>
+            <input type="number" id="product-stock" required />
+          </div>
+
+          <div class="ts-form-group">
+            <label for="product-categoria">Categoría</label>
+            <input type="text" id="product-categoria" placeholder="notebooks, monitores, etc." />
+          </div>
+
+          <div class="ts-form-group">
+            <label for="product-imagen">URL de imagen (opcional)</label>
+            <input type="text" id="product-imagen" />
+          </div>
+
+          <button type="submit" class="btn-primary ts-btn-full" id="product-submit-btn">
+            Guardar producto
+          </button>
+        </form>
+
+        <p class="ts-auth-message" id="product-message"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
