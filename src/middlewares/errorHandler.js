@@ -7,7 +7,6 @@ const errorHandler = (err, req, res, next) => {
 
   res.status(statusCode).json({
     mensaje,
-    // Podrías agregar más info en modo desarrollo
   });
 };
 

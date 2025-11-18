@@ -371,7 +371,7 @@ function setupOrderStatusActions() {
 
       try {
         const res = await fetch(`${API_BASE_URL}/api/orders/${id}/estado`, {
-          method: 'PUT', // 👈 asumiendo que tu ruta es PUT /api/orders/:id/estado
+          method: 'PUT', // 
           headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({ estado: nuevoEstado }),
         });
